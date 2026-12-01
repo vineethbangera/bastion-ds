@@ -1,0 +1,94 @@
+import { Canvas, Meta } from "@storybook/addon-docs/blocks"
+import { Field, Input } from "../../src"
+import { Do, DoDont, Dont } from "../blocks/do-dont"
+import * as FieldStories from "./field.stories"
+
+<Meta of={FieldStories} name="Usage" />
+
+# Field usage
+
+Puts a visible label, optional help text and an optional error around one form control, and wires up the accessibility for you: `htmlFor`, `aria-describedby`, `aria-invalid`, `required` and `disabled`. Use it for every text input in Sentinel.
+
+Field only shows things. It never validates and holds no form state. Your form, whether it uses react-hook-form or plain React state, decides when there's an error and passes the message in.
+
+<Canvas of={FieldStories.Default} />
+
+## Help text and errors
+
+`description` explains what to enter, such as a format or a limit. `error` explains what's wrong and how to fix it. When both are set, both stay visible, and screen readers hear them in the same order: help text first, then the error.
+
+<Canvas of={FieldStories.ErrorWithDescription} />
+
+```tsx
+// react-hook-form
+<Field label="Target range" error={errors.range?.message}>
+  <Input {...register("range")} />
+</Field>
+```
+
+## Required
+
+`required` adds a "*" to the label and sets the native `required` attribute on the control. Screen readers announce "required" once, from the attribute; the "*" is visual only. If your form handles validation itself, set `noValidate` on the `<form>` so the browser doesn't show its own pop-up.
+
+<Canvas of={FieldStories.Required} />
+
+## Controls inside Field
+
+Field takes exactly one control and passes it `id`, `aria-describedby`, `aria-invalid`, `required` and `disabled`. Any control used inside Field must forward those props to its focusable element. Bastion's `Input` does. If the control already has an `id`, Field keeps it; if it already has an `aria-describedby`, Field adds its own ids to it rather than replacing it.
+
+<DoDont>
+  <Do caption="Give every input a Field with a visible label, and use the description for the expected format.">
+    <Field className="w-56" label="Target range" description="For example 10.0.4.0/24.">
+      <Input placeholder="10.0.0.0/16" />
+    </Field>
+  </Do>
+  <Dont caption="Use the placeholder as the label; it disappears as soon as someone types.">
+    <Input className="w-56" placeholder="Target range" />
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do caption="Keep the help text when there's an error, and say how to fix it.">
+    <Field
+      className="w-56"
+      label="Target range"
+      description="For example 10.0.4.0/24."
+      error="The prefix must be 32 or less."
+    >
+      <Input defaultValue="10.0.4.0/33" />
+    </Field>
+  </Do>
+  <Dont caption="Replace the help text with the error, or say only that something is wrong.">
+    <Field className="w-56" label="Target range" error="Invalid value.">
+      <Input defaultValue="10.0.4.0/33" />
+    </Field>
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do caption="Use the required prop, so the marker and the native attribute always match.">
+    <Field className="w-56" label="API key" required>
+      <Input type="password" />
+    </Field>
+  </Do>
+  <Dont caption="Type an asterisk into the label; screen readers read it out as “star”, and the field isn't actually required.">
+    <Field className="w-56" label="API key *">
+      <Input type="password" />
+    </Field>
+  </Dont>
+</DoDont>
+
+<DoDont>
+  <Do caption="Let Field build the label and error, so the ids and colours stay right.">
+    <Field className="w-56" label="Hostname" error="Enter a hostname, not a URL.">
+      <Input defaultValue="https://db-01" />
+    </Field>
+  </Do>
+  <Dont caption="Hand-build a label and a red paragraph; the error isn't linked to the input, and the colour may fail contrast.">
+    <div className="flex w-56 flex-col gap-1.5">
+      <label className="text-sm font-medium">Hostname</label>
+      <Input defaultValue="https://db-01" />
+      <p className="text-sm" style={{ color: "var(--destructive)" }}>Enter a hostname, not a URL.</p>
+    </div>
+  </Dont>
+</DoDont>

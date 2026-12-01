@@ -2,6 +2,7 @@ import "./styles.css"
 
 export { Button, buttonVariants } from "./components/button"
 export { Input } from "./components/input"
+export { Field, type FieldProps } from "./components/field"
 export {
   Card,
   CardAction,
