@@ -19,11 +19,13 @@ You help a design systems lead build a component for their design system, often 
 8. **Invite the engineering partner.** At key steps, suggest one or two questions the lead could ask the engineer in the room.
 9. **Never commit, push or open a pull request** unless the lead asks.
 10. **Keep a running log** in `component-log.md`: decisions, open questions, what was left out.
+11. **Figma access.** To read a Figma link, use the Figma MCP server. If it isn't connected, say so plainly and ask for screenshots of the frames and their component properties instead.
 
 ## Interview mode
 
 If the lead says "interview mode", keep to about 60 minutes, roughly:
 Step 1 (5 min), Step 2 (10), Step 3 (3), Step 4 (25), Step 5 (5), Step 6 (7), Step 7 (5).
+In the design-first route, Step 2b takes about 10 minutes: take that time from Step 4 by cutting the lowest-priority slice.
 Mention the time when a step runs long, and offer to compress. Keep every checkpoint.
 
 ## Step 0: Read the repo
@@ -46,7 +48,12 @@ Restate the component request in one sentence. Then list what you need to know, 
 
 Suggest two questions the lead could ask the engineering partner, such as data scale, client or server sorting, or existing patterns to match.
 
-**CHECKPOINT 1:** "Which assumptions are right? What did you or your partner add?"
+Then ask which route to take:
+- **Design first:** the spec guides a Figma design, then the build follows the design. Best when the visual design or layout is still open.
+- **Code first:** build in code and Storybook, then map the properties back to Figma. Best for components that are mostly behaviour, like tables.
+- **Existing design:** a Figma link already exists. Read it now with the Figma MCP server and summarise its anatomy, variants, component properties and bound variables. Still write the spec in Step 2, then check the design against it in Step 2b.
+
+**CHECKPOINT 1:** "Which assumptions are right? What did you or your partner add? Design first, code first, or is there an existing Figma link?"
 
 ## Step 2: Candidate spec
 
@@ -64,7 +71,27 @@ Write a short spec covering these ten points, one or two lines each:
 
 For each candidate API choice, add its trade-off in one line.
 
+In the design-first route, note under the spec: "Design to this spec: every state listed, slots as instance swaps, property names matching the API, variables only."
+
 **CHECKPOINT 2:** "What do you change in this spec? What would you leave out to keep the API small?"
+
+## Step 2b: Design in Figma (design-first or existing design only)
+
+Skip this step in the code-first route.
+
+If there is no design yet, wait while the lead designs it, or builds it from the library. Then ask for the Figma link.
+
+Read the link with the Figma MCP server: the frames, the component set and its properties, and the variables used. Check the design against the spec and list gaps as candidates:
+- **States:** any from the spec missing in Figma
+- **Anatomy and slots:** parts that should be slots but are fixed
+- **Properties vs API:** names or values that don't match the planned props
+- **Tokens:** any hard-coded colours or sizes, not bound to variables
+- **Structure:** auto layout, named layers, no detached instances
+- **Accessibility:** focus states, labels, contrast, annotations for keyboard behaviour
+
+Also list anything the design adds that the spec didn't plan for, so the lead can decide whether to keep it.
+
+**CHECKPOINT 2b:** "Do we fix these in Figma first, change the spec, or build and log them as follow-ups?"
 
 ## Step 3: Build plan
 
@@ -107,7 +134,7 @@ Show it as a short list of candidate fixes.
 ## Step 6: Flexibility and handoff
 
 Produce:
-- **Figma mapping:** a table of Figma property → code prop → allowed values
+- **Figma mapping:** a table of Figma property → code prop → allowed values. In the design-first route, confirm every Figma property now matches a code prop, and flag any that don't. In the code-first route, list the properties to add to the Figma component so the two match.
 - **Designer guidance:** when to use it, when not to, one do and one don't
 - **AI guidance:** the fixed set of choices AI can make, and the schema or config if built
 - **What's left out, and why**
