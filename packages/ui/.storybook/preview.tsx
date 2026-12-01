@@ -25,7 +25,7 @@ const preview: Preview = {
           "Foundations",
           ["Introduction", "Tokens"],
           "Components",
-          ["Button", "Input", "Card", "Dialog", "SeverityBadge", "DataTable"],
+          ["Button", "Input", "Field", "Card", "Dialog", "SeverityBadge", "DataTable"],
           "Patterns",
         ],
       },
