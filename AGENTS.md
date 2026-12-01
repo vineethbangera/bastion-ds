@@ -81,7 +81,7 @@ Before saying work is done: `pnpm lint && pnpm typecheck && pnpm test` all pass.
 
 ## Tools for agents
 - **Storybook MCP** (`storybook-mcp`, project scope in `.mcp.json`): component docs, props and stories from the running Storybook. Start Storybook first. Use `docs-list` / `docs-show` before writing a component usage, and `stories-preview` to check what you built.
-- **Figma MCP** (`figma-desktop`): design context, variables and screenshots from the open Figma file. Needs the Figma desktop app with the desktop MCP server enabled in Dev Mode.
+- **Figma MCP** (Figma's remote server, `https://mcp.figma.com/mcp`): design context, variables and screenshots (`get_design_context`, `get_variable_defs`, `get_screenshot`), plus writes with `use_figma`. In Claude Code it comes from the Figma plugin (`plugin:figma:figma`; sign in with `/mcp`) or the claude.ai Figma connector. Tools take a file key, so pass a Figma link: right-click a frame and choose **Copy link to selection**.
 - **Code Connect** (`packages/ui/figma/*.figma.ts`): maps Figma component properties to Bastion props, so Dev Mode and the Figma MCP return Bastion code, not generated markup. Check with `pnpm --filter @vineethbangera/ui figma:parse`. Publishing needs the Figma library on an Organization or Enterprise plan, so it isn't published yet.
 
 ## Don't
